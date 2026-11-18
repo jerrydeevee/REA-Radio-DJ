@@ -29,10 +29,24 @@ public abstract class StudioTool : Tool
         _attached = true;
         Hub.StateReceived += OnState;
         if (Hub.State is { } s) OnState(s);
+        // A window that loaded while the engine was away (starting, restarting) would otherwise stay empty.
+        _engineAway = !Hub.Connected;
+        Hub.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName != nameof(StudioHub.Connected)) return;
+            if (Hub.Connected && _engineAway) OnReconnected();
+            _engineAway = !Hub.Connected;
+        };
         OnFirstShow();
     }
 
+    private bool _engineAway;
+
     protected virtual void OnFirstShow() { }
+
+    /// <summary>Called when the engine is reachable again after it was away; windows that only show engine data
+    /// reload here. Windows with forms leave it alone, so nothing typed is lost.</summary>
+    protected virtual void OnReconnected() { }
 
     protected virtual void OnState(StateDto state) { }
 }

@@ -49,6 +49,7 @@ public sealed partial class AirStatsTool : StudioTool
     partial void OnDayChanged(DateTime? value) => _ = LoadAsync();
     partial void OnIdleIndexChanged(int value) => _ = LoadAsync();
     protected override void OnFirstShow() => _ = LoadAsync();
+    protected override void OnReconnected() => _ = LoadAsync();
 
     /// <summary>First and last day of the period around a day: that day, its week (Monday to Sunday) or its month.</summary>
     public static (DateOnly From, DateOnly To) Range(int period, DateOnly day)

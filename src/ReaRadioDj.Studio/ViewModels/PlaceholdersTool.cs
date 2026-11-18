@@ -31,6 +31,7 @@ public sealed partial class PlaceholdersTool : StudioTool
     [ObservableProperty] private string _folder = "";
 
     protected override void OnFirstShow() => _ = Load();
+    protected override void OnReconnected() => _ = Load();
 
     [RelayCommand]
     private async Task Load()

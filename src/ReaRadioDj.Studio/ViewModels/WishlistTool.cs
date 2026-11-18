@@ -34,6 +34,7 @@ public sealed partial class WishlistTool : StudioTool
     partial void OnPlaylistChanged(string? value) => Fill();
 
     protected override void OnFirstShow() => _ = ReloadAsync();
+    protected override void OnReconnected() => _ = ReloadAsync();
 
     [RelayCommand]
     private async Task ReloadAsync()

@@ -74,6 +74,7 @@ public sealed partial class CartwallTool : StudioTool
     }
 
     protected override void OnFirstShow() => _ = ReloadAsync();
+    protected override void OnReconnected() => _ = ReloadAsync();
 
     public async Task ReloadAsync()
     {
