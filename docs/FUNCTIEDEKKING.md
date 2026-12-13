@@ -1,6 +1,6 @@
 # Functiedekking en plan naar een volwaardige playout
 
-*Versie 2.2, 13 november 2026: onderdeel 17 en fase J toegevoegd. Versie 2.1 (13 november): onderdeel 16 en fase I. Versie 2 (12 november) Versie 1 was een eerste overzicht; deze versie is uitgewerkt per onderdeel, de open punten zijn in de code nagelopen, en het plan is uitgebreid met architectuur, opleveringen en controlepunten.*
+*Versie 2.3, 13 december 2026: dit is nu het enige plan (ADR 0007); versies 2.0 en 2.x en de open punten uit ROADMAP en OVERZICHT toegevoegd. Versie 2.2, 13 november 2026: onderdeel 17 en fase J toegevoegd. Versie 2.1 (13 november): onderdeel 16 en fase I. Versie 2 (12 november) Versie 1 was een eerste overzicht; deze versie is uitgewerkt per onderdeel, de open punten zijn in de code nagelopen, en het plan is uitgebreid met architectuur, opleveringen en controlepunten.*
 
 ## Waar deze lijst vandaan komt
 
@@ -572,6 +572,46 @@ A ──► B ──► C ──► E
 - **F** kan per onderdeel tussendoor, als het station erom vraagt.
 
 ---
+
+### Versies: 1.2.x, 2.0 en 2.x
+
+Wat een hoofdnummer is en wat er in welke versie komt, staat in [ADR 0007](adr/0007-wat-2x-is.md). In het kort:
+
+| Versie | Wat |
+|---|---|
+| **1.2.x** | 1.2.0 definitief na een tijd live en de hardwaretests (V1-M, UMC404HD); daarna fouten en wat de hardwaretests opleveren. De expressietaal (D1) mag hier al in. |
+| **2.0** | Flexibele mixergraaf, agenda-laag (C1), tijdlijn (B1) en de nieuwe stijl van de studio (zie hieronder). Automatische overgang van een 1.x-database, altijd eerst met een reservekopie. |
+| **2.1 en verder** | Uitgebreide webinterface voor bedienen op afstand ([ADR 0008](adr/0008-webinterface-en-toegang.md)), daarna de rollen voor de engine (E, na I7). |
+
+**Nieuwe stijl van de studio (2.0)**, voorheen "Stap 3" in OVERZICHT en "Studio-layout moderniseren" in ROADMAP:
+
+| Status | Wat |
+|---|---|
+| 🟡 | Eén set stijlregels (kleuren, letters, ruimte) voor alle vensters; de basis staat in de bovenbalken |
+| ⬜ | Spelers, cartwall en programmalog in de nieuwe stijl (toestand als woord en vorm, kleurstreep per soort) |
+| ⬜ | Overige vensters nalopen: planner, bibliotheek, mixer, beheer |
+| ⬜ | Indelingen voor 1 tot 4 schermen, per indeling onthouden, terug naar scherm 1 als een scherm wegvalt |
+| ⬜ | Passend op 1920 × 1080 en smaller: bij minder breedte schuiven vensters onder elkaar |
+| ⬜ | Aanraakmodus, licht en donker thema, lettergrootte, kleuren per soort op één plek (deels al instelbaar; nalopen) |
+
+**Webinterface (2.1 en verder)**, zie ADR 0008:
+
+| Status | Wat |
+|---|---|
+| 🟡 | `/remote/` en `/voicetrack/` staan |
+| ⬜ | Programmalog bekijken en schuiven, items toevoegen uit de bibliotheek met zoeken |
+| ⬜ | Spelers starten en stoppen, volgende; cartwall; meldingen en wensen |
+| ⬜ | Uit de uitzending knippen |
+| ⬜ | Werkt op telefoon, tablet en pc, in de vier talen, met dezelfde rechten als de studio |
+
+**Overgenomen uit ROADMAP en OVERZICHT** (de rest daarvan staat hierboven al, of is inmiddels gebouwd):
+
+| Status | Wat |
+|---|---|
+| ⬜ | Mengtafels van AxelTech en Wheatstone, alleen via een openbaar protocol (D&R staat al bij D5) |
+| ⬜ | Voorinstellingen voor DJ-controllers van Hercules en Pioneer, alleen op basis van openbare documentatie of een meting aan het echte apparaat |
+| ⬜ | RTP-multicast en een Icecast/SHOUTcast-bron als soort verbinding |
+| ⬜ | Tekstberichten naar de overkant van een verbinding |
 
 ## Bewust niet
 

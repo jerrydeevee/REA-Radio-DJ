@@ -70,3 +70,17 @@ Het losse woord *blok* of *break* gebruiken we niet; er staat altijd bij wat voo
 | **Commando** | Een tekstopdracht zoals `NEXT` of `CART 1 5`. Elke vorm van bediening (TCP, UDP, OSC, HTTP, MIDI, sneltoets) loopt erdoorheen. | `CommandBus` |
 | **Afstandsbediener** | Een apparaat of programma met een eigen sleutel of een vast adres, dat alleen de groepen commando's mag gebruiken die het gekregen heeft. | `RemoteClient` |
 | **Gebruiker** / **rol** | Een persoon met een pincode en een rol: presentator, technicus of beheerder. De rol bepaalt wat hij in de studio mag. | `UserRole`, `AccessRules` |
+
+## Nieuw in 2.x
+
+Deze woorden horen bij [ADR 0007](adr/0007-wat-2x-is.md) en [ADR 0008](adr/0008-webinterface-en-toegang.md). Ze
+krijgen een naam in de code zodra ze gebouwd worden.
+
+| Woord | Betekenis | In de code |
+|---|---|---|
+| **Mixergraaf** | De mengkanalen en bussen als vrije lijst in de database, in plaats van een vast aantal. | (2.0) |
+| **Bus** | Een plek waar mengkanalen samenkomen, zoals de zender of een subgroep, met een eigen uitgang. | (2.0) |
+| **Agenda-laag** | Programma's op een datum, met herhaling en gedrag bij start en einde. Ligt boven het weekgrid. | (2.0) |
+| **Programma** | Een uitzending met een naam en een presentator in de agenda-laag, zoals *Ochtendshow*. | (2.0) |
+| **Tijdlijn** | Twee sporen op één tijdas, met een omhullende, voor overgangen, voicetracks en knippen. | (2.0) |
+| **Webinterface** | De pagina's die de engine zelf serveert, voor bedienen op afstand en op de telefoon. Een aanvulling op de studio. | `wwwroot` |
