@@ -78,7 +78,8 @@ krijgen een naam in de code zodra ze gebouwd worden.
 
 | Woord | Betekenis | In de code |
 |---|---|---|
-| **Mixergraaf** | De mengkanalen en bussen als vrije lijst in de database, in plaats van een vast aantal. | (2.0) |
+| **Mixergraaf** | De mengkanalen en bussen als vrije lijst in de database, in plaats van een vast aantal. Elk kanaal beschrijft zijn eigen rol ([ADR 0009](adr/0009-mengkanalen-beschrijven-hun-rol.md)). | `MixerGraph`, `StripDef` (2.0) |
+| **Soort** (mengkanaal) | Wat een mengkanaal is: Automatisering, Speler, Cartwall, Presentator, Overlay, DJ, Voorbeluisteren, VoIP, Microfoon of Ingang. Geeft de standaard voor de bus en of het kanaal zakt onder de microfoon of een clip. Niet te verwarren met de soort van een item. | (2.0) |
 | **Bus** | Een plek waar mengkanalen samenkomen, zoals de zender of een subgroep, met een eigen uitgang. | (2.0) |
 | **Agenda-laag** | Programma's op een datum, met herhaling en gedrag bij start en einde. Ligt boven het weekgrid. | (2.0) |
 | **Programma** | Een uitzending met een naam en een presentator in de agenda-laag, zoals *Ochtendshow*. | (2.0) |

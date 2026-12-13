@@ -580,7 +580,7 @@ Wat een hoofdnummer is en wat er in welke versie komt, staat in [ADR 0007](adr/0
 | Versie | Wat |
 |---|---|
 | **1.2.x** | 1.2.0 definitief na een tijd live en de hardwaretests (V1-M, UMC404HD); daarna fouten en wat de hardwaretests opleveren. De expressietaal (D1) mag hier al in. |
-| **2.0** | Flexibele mixergraaf, agenda-laag (C1), tijdlijn (B1) en de nieuwe stijl van de studio (zie hieronder). Automatische overgang van een 1.x-database, altijd eerst met een reservekopie. |
+| **2.0** | Flexibele mixergraaf (eerste stap: [ADR 0009](adr/0009-mengkanalen-beschrijven-hun-rol.md)), agenda-laag (C1), tijdlijn (B1) en de nieuwe stijl van de studio (zie hieronder). Automatische overgang van een 1.x-database, altijd eerst met een reservekopie. |
 | **2.1 en verder** | Uitgebreide webinterface voor bedienen op afstand ([ADR 0008](adr/0008-webinterface-en-toegang.md)), daarna de rollen voor de engine (E, na I7). |
 
 **Nieuwe stijl van de studio (2.0)**, voorheen "Stap 3" in OVERZICHT en "Studio-layout moderniseren" in ROADMAP:
