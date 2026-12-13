@@ -48,7 +48,8 @@ public sealed partial class AirStatsTool : StudioTool
     partial void OnPeriodChanged(int value) => _ = LoadAsync();
     partial void OnDayChanged(DateTime? value) => _ = LoadAsync();
     partial void OnIdleIndexChanged(int value) => _ = LoadAsync();
-    protected override void OnFirstShow() => _ = LoadAsync();
+    // Without a connection the reconnect does the first load; loading here too would load twice.
+    protected override void OnFirstShow() { if (Hub.Connected) _ = LoadAsync(); }
     protected override void OnReconnected() => _ = LoadAsync();
 
     /// <summary>First and last day of the period around a day: that day, its week (Monday to Sunday) or its month.</summary>

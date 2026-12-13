@@ -30,7 +30,8 @@ public sealed partial class PlaceholdersTool : StudioTool
     [ObservableProperty] private string _status = "";
     [ObservableProperty] private string _folder = "";
 
-    protected override void OnFirstShow() => _ = Load();
+    // Without a connection the reconnect does the first load; loading here too would load twice.
+    protected override void OnFirstShow() { if (Hub.Connected) _ = Load(); }
     protected override void OnReconnected() => _ = Load();
 
     [RelayCommand]

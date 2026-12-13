@@ -30,17 +30,29 @@ public abstract class StudioTool : Tool
         Hub.StateReceived += OnState;
         if (Hub.State is { } s) OnState(s);
         // A window that loaded while the engine was away (starting, restarting) would otherwise stay empty.
-        _engineAway = !Hub.Connected;
-        Hub.PropertyChanged += (_, e) =>
-        {
-            if (e.PropertyName != nameof(StudioHub.Connected)) return;
-            if (Hub.Connected && _engineAway) OnReconnected();
-            _engineAway = !Hub.Connected;
-        };
+        _gate = new ReconnectGate(Hub.Connected);
+        Hub.PropertyChanged += OnHubChanged;
         OnFirstShow();
     }
 
-    private bool _engineAway;
+    private ReconnectGate _gate = new(true);
+
+    private void OnHubChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(StudioHub.Connected) && _gate.Update(Hub.Connected)) OnReconnected();
+    }
+
+    /// <summary>The window is closed: stop following the engine, so it no longer reloads and can be freed.</summary>
+    public override bool OnClose()
+    {
+        if (_attached)
+        {
+            Hub.StateReceived -= OnState;
+            Hub.PropertyChanged -= OnHubChanged;
+            _attached = false;
+        }
+        return base.OnClose();
+    }
 
     protected virtual void OnFirstShow() { }
 

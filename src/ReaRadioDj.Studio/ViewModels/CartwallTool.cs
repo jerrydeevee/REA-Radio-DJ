@@ -73,7 +73,8 @@ public sealed partial class CartwallTool : StudioTool
         Fill();
     }
 
-    protected override void OnFirstShow() => _ = ReloadAsync();
+    // Without a connection the reconnect does the first load; loading here too would load twice.
+    protected override void OnFirstShow() { if (Hub.Connected) _ = ReloadAsync(); }
     protected override void OnReconnected() => _ = ReloadAsync();
 
     public async Task ReloadAsync()

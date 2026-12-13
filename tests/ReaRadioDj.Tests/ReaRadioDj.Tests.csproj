@@ -15,4 +15,8 @@
     <ProjectReference Include="..\..\src\ReaRadioDj.Contracts\ReaRadioDj.Contracts.csproj" />
     <ProjectReference Include="..\..\src\ReaRadioDj.Cmd\ReaRadioDj.Cmd.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- Plain studio logic without Avalonia, tested without referencing the studio app. -->
+    <Compile Include="..\..\src\ReaRadioDj.Studio\Services\ReconnectGate.cs" Link="Studio\ReconnectGate.cs" />
+  </ItemGroup>
 </Project>
